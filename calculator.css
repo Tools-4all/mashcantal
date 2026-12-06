@@ -496,6 +496,15 @@ body.mc-page {
     color: var(--mc-accent);
 }
 
+/* תיבת ההסכמה (חובה) – צמודה להודעת השגיאה ולתיבת הדיוור שמתחתיה */
+.mc-check-required {
+    margin-bottom: 4px;
+}
+
+.mc-check-required + .mc-error {
+    margin: 0 0 12px;
+}
+
 /* ===== 5. תוצאות ===== */
 
 .mc-res-grid {

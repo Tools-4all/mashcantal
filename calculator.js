@@ -749,6 +749,7 @@ const nameInput = document.getElementById("leadName");
 const phoneInput = document.getElementById("leadPhone");
 const emailInput = document.getElementById("leadEmail");
 const consentInput = document.getElementById("leadConsent");
+const contactConsentInput = document.getElementById("leadContactConsent");
 const submitBtn = document.getElementById("leadSubmit");
 
 // מספר ישראלי: נייד (05X) או קווי, גם בפורמט +972
@@ -767,6 +768,11 @@ function setFieldError(input, errId, msg) {
     if (msg) input.setAttribute("aria-invalid", "true");
     else input.removeAttribute("aria-invalid");
 }
+
+// ההודעה "צריך לסמן" נעלמת ברגע שמסמנים את תיבת ההסכמה
+contactConsentInput.addEventListener("change", () => {
+    if (contactConsentInput.checked) setFieldError(contactConsentInput, "leadContactConsentErr", "");
+});
 
 leadForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -793,6 +799,11 @@ leadForm.addEventListener("submit", async (e) => {
         firstInvalid = firstInvalid || emailInput;
     } else setFieldError(emailInput, "leadEmailErr", "");
 
+    if (!contactConsentInput.checked) {
+        setFieldError(contactConsentInput, "leadContactConsentErr", "כדי לשלוח, צריך לסמן את תיבת ההסכמה");
+        firstInvalid = firstInvalid || contactConsentInput;
+    } else setFieldError(contactConsentInput, "leadContactConsentErr", "");
+
     if (firstInvalid) {
         firstInvalid.focus();
         return;
@@ -809,7 +820,8 @@ leadForm.addEventListener("submit", async (e) => {
         name,
         phone: normalizePhone(phone),
         email,
-        "הסכמה לפניות ודיוור": consentInput.checked ? "כן" : "לא",
+        "הסכמה ליצירת קשר ולמדיניות הפרטיות": "כן",
+        "הסכמה לעדכונים ודיוור (רשות)": consentInput.checked ? "כן" : "לא",
         'סה"כ הכנסות': moneyText(r.income),
         'סה"כ הוצאות': moneyText(r.expenses),
         "מתוכן הוצאות קבועות": `${moneyText(r.fixed)} (${Math.round(r.fixedShare)}%)`,
@@ -869,7 +881,8 @@ else waBtn.hidden = true;
 if (PHONE_NUMBER) phoneBtn.href = `tel:${PHONE_NUMBER}`;
 else phoneBtn.hidden = true;
 
-if (PRIVACY_POLICY_URL) {
+// הקישור למדיניות הפרטיות נמצא עכשיו ישירות בתיבת ההסכמה (חובה) ב-calculator.html
+if (PRIVACY_POLICY_URL && document.getElementById("privacyLinkWrap")) {
     document.getElementById("privacyLinkWrap").innerHTML =
         `בהתאם ל<a href="${PRIVACY_POLICY_URL}" target="_blank" rel="noopener">מדיניות הפרטיות</a>`;
 }

@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="sendMail.css">
+    <link rel="stylesheet" href="sendMail.css?v=20261206">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -319,6 +319,13 @@
                         <div class="form-group full">
 
                             <textarea placeholder="הודעה" name="message"></textarea>
+                        </div>
+
+                        <!-- תיבת הסכמה – חובה -->
+                        <div class="form-group full form-consent">
+                            <input id="consent-contact" type="checkbox" name="הסכמה ליצירת קשר ולמדיניות הפרטיות" value="כן" required
+                                oninvalid="this.setCustomValidity('כדי לשלוח, צריך לסמן את תיבת ההסכמה')" onchange="this.setCustomValidity('')">
+                            <label for="consent-contact">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</label>
                         </div>
 
                         <button class="contact-btn" type="submit">שלחו פרטים</button>

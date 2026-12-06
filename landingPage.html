@@ -474,6 +474,10 @@
         }
 
         .field-error { color: #b91c1c; font-size: 14px; }
+        .consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--text); }
+        .consent input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--blue); cursor: pointer; }
+        .consent a { color: var(--blue-bright); }
+        .consent-error { grid-column: 1 / -1; }
         .lead-form .btn { grid-column: 1 / -1; width: 100%; margin-top: 6px; }
         .btn-whatsapp { background: #25d366; color: var(--white); font-size: 18px; }
         .btn-whatsapp:hover { background: #1ebe5b; }
@@ -862,6 +866,13 @@
                             </select>
                         </div>
 
+                        <!-- תיבת הסכמה – חובה -->
+                        <div class="consent">
+                            <input id="consent" type="checkbox" name="הסכמה ליצירת קשר ולמדיניות הפרטיות" value="כן" required aria-describedby="consent-error">
+                            <label for="consent">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</label>
+                        </div>
+                        <span class="field-error consent-error" id="consent-error"></span>
+
                         <button class="btn btn-whatsapp" type="submit" id="submitBtn"><i class="fa-brands fa-whatsapp"></i> שלחו פרטים בוואטסאפ</button>
                         <p class="form-note">בלחיצה תיפתח שיחת וואטסאפ עם הודעה מוכנה, רק ללחוץ "שליחה"</p>
                         <p class="form-note"><i class="fa-solid fa-lock"></i> הפרטים שלכם נשמרים אצלנו ולא יועברו לאף גורם אחר</p>
@@ -959,6 +970,11 @@
             document.getElementById(id).textContent = msg;
         }
 
+        // ההודעה "צריך לסמן" נעלמת ברגע שמסמנים את תיבת ההסכמה
+        document.getElementById("consent").addEventListener("change", (e) => {
+            if (e.target.checked) setError("consent-error", "");
+        });
+
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             let ok = true;
@@ -973,6 +989,13 @@
             const digits = phoneInput.value.replace(/\D/g, "");
             if (!/^0\d{8,9}$/.test(digits)) {
                 setError("phone-error", "נא להזין מספר טלפון תקין");
+                ok = false;
+            }
+            const consentInput = document.getElementById("consent");
+            setError("consent-error", "");
+            if (!consentInput.checked) {
+                setError("consent-error", "כדי לשלוח, צריך לסמן את תיבת ההסכמה");
+                if (ok) consentInput.focus();
                 ok = false;
             }
             if (!ok) return;

@@ -23,7 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="calculator.css" />
+  <link rel="stylesheet" href="calculator.css?v=20261206" />
 </head>
 
 <body class="mc-page">
@@ -184,9 +184,14 @@
               <input id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" aria-describedby="leadEmailErr" />
               <p class="mc-error" id="leadEmailErr"></p>
             </div>
+            <div class="mc-check mc-check-required">
+              <input id="leadContactConsent" name="contact_consent" type="checkbox" required aria-required="true" aria-describedby="leadContactConsentErr" />
+              <label for="leadContactConsent">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. <span class="mc-req">(חובה)</span></label>
+            </div>
+            <p class="mc-error" id="leadContactConsentErr"></p>
             <div class="mc-check">
               <input id="leadConsent" name="consent" type="checkbox" />
-              <label for="leadConsent">אני מסכים/ה לקבל פניות ודיוור <span id="privacyLinkWrap"></span></label>
+              <label for="leadConsent">אני מסכים/ה לקבל גם עדכונים ודיוור <span class="mc-opt">(רשות)</span></label>
             </div>
             <button type="submit" class="mc-btn mc-btn-primary mc-btn-block" id="leadSubmit">שלחו פרטים</button>
             <p class="mc-error mc-form-error" id="leadFormErr" role="alert"></p>
@@ -255,7 +260,7 @@
   </footer>
 
   <script src="nav.js"></script>
-  <script src="calculator.js"></script>
+  <script src="calculator.js?v=20261206"></script>
 </body>
 
 </html>

@@ -232,6 +232,11 @@
             if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
         }
 
+        // ההודעה "צריך לסמן" נעלמת ברגע שמסמנים את תיבת ההסכמה
+        consentInput.addEventListener("change", () => {
+            if (consentInput.checked) setError(consentInput, "consent-error", "");
+        });
+
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             setError(nameInput, "name-error", "");
