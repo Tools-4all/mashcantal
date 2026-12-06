@@ -12,7 +12,16 @@
  *  4. מעדכן את sitemap.xml – מוסיף את עמוד המאמרים ואת כל המאמרים.
  *
  * מה כותבים ידנית בכל מאמר: כותרת H1, תקציר (meta description), תאריך פרסום, נושא,
- * מילות מפתח לחיפוש, גוף המאמר (סעיפים עם H2) ושאלות נפוצות. כל השאר נוצר כאן.
+ * מילות מפתח לחיפוש, תיבת "בקצרה", גוף המאמר (סעיפים עם H2, תיבות הדגשה, סרטון וכלי) ושאלות נפוצות.
+ * כל השאר נוצר כאן.
+ *
+ * טיוטות: מאמר עם <meta name="finantza:draft" content="true" /> נבנה (אפשר לראות אותו בתצוגה מקומית),
+ * אבל מקבל noindex, ולא נכנס לעמוד המאמרים ול-sitemap. מפרסמים = מוחקים את השורה ומריצים שוב.
+ *   node tools/build-articles.mjs --drafts   ← מציג גם טיוטות בעמוד המאמרים, לבדיקה מקומית בלבד.
+ *                                               לפני פרסום מריצים שוב בלי --drafts.
+ *
+ * סרטון: <figure class="a-video" data-url="קישור מיוטיוב או מאינסטגרם"></figure>
+ *        הסקריפט ממלא בתוכו את נגן הסרטון. אם הקישור לא מזוהה – הסקריפט נעצר עם הודעה.
  * לכל נושא יש "קובייה" גרפית משלו בעמוד המאמרים (צבע + אייקון) – מוגדר ב-CATEGORIES למטה.
  * אין צורך בהתקנות – Node.js בלבד.
  */
@@ -85,7 +94,61 @@ function meta(html, attr, key) {
     return m ? decode(m[1]).trim() : "";
 }
 
+// ---------- סרטון: קישור מיוטיוב / אינסטגרם → נגן מוטמע ----------
+function videoEmbed(url) {
+    let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+    if (m) {
+        return {
+            // youtube-nocookie: היוטיוב לא שומר עוגיות עד שלוחצים "נגן"
+            src: `https://www.youtube-nocookie.com/embed/${m[1]}`,
+            kind: /\/shorts\//.test(url) ? "vertical" : "wide",
+            name: "יוטיוב",
+        };
+    }
+    m = url.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/);
+    if (m) {
+        const type = m[1] === "reels" ? "reel" : m[1];
+        return { src: `https://www.instagram.com/${type}/${m[2]}/embed`, kind: "instagram", name: "אינסטגרם" };
+    }
+    return null;
+}
+
+function buildVideos(body, file) {
+    return body.replace(/<figure class="a-video"([^>]*)>[\s\S]*?<\/figure>/g, (all, attrs) => {
+        const url = decode((attrs.match(/\sdata-url="([^"]*)"/) || [])[1] || "").trim();
+        const caption = decode((attrs.match(/\sdata-caption="([^"]*)"/) || [])[1] || "").trim();
+        const keep = `<figure class="a-video" data-url="${esc(url)}"${caption ? ` data-caption="${esc(caption)}"` : ""}>`;
+        // עדיין אין קישור – משאירים מקום שמור שרואים בתצוגה
+        if (!url || url === "[סרטון]") {
+            return `${keep}
+                <div class="a-video-placeholder">[סרטון] – כאן יופיע הסרטון</div>
+            </figure>`;
+        }
+        const v = videoEmbed(url);
+        if (!v) throw new Error(`${file}: הקישור לסרטון לא מזוהה (רק יוטיוב או אינסטגרם): ${url}`);
+        const label = caption || `סרטון מ${v.name}`;
+        return `${keep}
+                <div class="a-video-frame is-${v.kind}">
+                    <iframe src="${v.src}" title="${esc(label)}" loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <figcaption>${caption ? `${esc(caption)} · ` : ""}<a href="${esc(url)}" target="_blank" rel="noopener">לצפייה ב${v.name}</a></figcaption>
+            </figure>`;
+    });
+}
+
 function ctaBlock(slug, position) {
+    // הכפתור בסוף המאמר מוביל לעמוד המחשבונים (בלי UTM – קישור פנימי באתר)
+    if (position === "article-end") {
+        return `
+    <aside class="a-cta" aria-label="המחשבונים באתר">
+        <p class="a-cta-title">רוצים לבדוק את המספרים שלכם?</p>
+        <p>במחשבונים באתר אפשר לבדוק בכמה דקות לאן הכסף הולך, מה יהיה ההחזר החודשי ואיך המדד ישפיע עליו.</p>
+        <a class="a-cta-btn" href="../calculators.html">לעמוד המחשבונים <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+    </aside>
+    `;
+    }
     const href = `../landingPage.html?utm_source=articles&amp;utm_medium=${position}&amp;utm_campaign=${slug}`;
     const title = position === "article-mid" ? "רוצים לדעת מה נכון בדיוק עבורכם?" : "מוכנים לעשות את הצעד הבא?";
     const sub = position === "article-mid"
@@ -117,6 +180,14 @@ function buildArticle(file) {
     const keywords = meta(html, "name", "keywords");
     const cover = meta(html, "name", "finantza:cover");   // תמונה אופציונלית לקובייה
     const icon = meta(html, "name", "finantza:icon");     // אייקון אופציונלי במקום אייקון הנושא
+    const draft = meta(html, "name", "finantza:draft").toLowerCase() === "true";
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*\.html$/.test(file)) {
+        throw new Error(`${file}: שם הקובץ חייב להיות באנגלית, באותיות קטנות ומקפים בלבד (למשל emergency-fund.html)`);
+    }
+    // תיבת "בקצרה": עד 3 שורות
+    const tldr = (html.match(/<aside class="a-tldr"[\s\S]*?<\/aside>/) || [""])[0];
+    const tldrLines = (tldr.match(/<li>/g) || []).length;
+    if (tldrLines > 3) console.warn(`⚠️  ${file}: בתיבת "בקצרה" יש ${tldrLines} שורות – מומלץ עד 3`);
     if (!description) throw new Error(`${file}: חסר תקציר (meta description)`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(published)) throw new Error(`${file}: תאריך פרסום חסר או לא בפורמט YYYY-MM-DD`);
 
@@ -125,6 +196,7 @@ function buildArticle(file) {
     const bm = html.match(bodyRe);
     if (!bm) throw new Error(`${file}: חסר <div class="a-body"> או הסימון <!-- END:BODY -->`);
     let body = bm[2].replace(/<!-- AUTO:CTA-MID -->[\s\S]*?<!-- \/AUTO:CTA-MID -->/g, "<!-- CTA -->");
+    body = buildVideos(body, file);
 
     let n = 0;
     const toc = [];
@@ -155,6 +227,7 @@ function buildArticle(file) {
 
     // --- אזורים אוטומטיים ---
     const head = `
+    <meta name="robots" content="${draft ? "noindex, nofollow" : "index, follow"}" />
     <title>${esc(title)} | FINANTZA</title>
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="article" />
@@ -205,7 +278,7 @@ ${toc.map((t) => `                    <li><a href="#${t.id}">${esc(t.label)}</a>
     html = fill(html, "CTA-END", ctaBlock(slug, "article-end"), file);
 
     writeFileSync(path, html);
-    return { file, slug, title, description, published, modified, url, category, keywords, cover, icon };
+    return { file, slug, title, description, published, modified, url, category, keywords, cover, icon, draft };
 }
 
 // ---------- עמוד מרכזי ----------
@@ -310,9 +383,12 @@ function buildSitemap(list) {
 const files = existsSync(ARTICLES_DIR)
     ? readdirSync(ARTICLES_DIR).filter((f) => f.endsWith(".html") && !f.startsWith("_"))
     : [];
-const articles = files.map(buildArticle)
+const SHOW_DRAFTS = process.argv.includes("--drafts");
+const all = files.map(buildArticle)
     .sort((a, b) => b.published.localeCompare(a.published) || a.file.localeCompare(b.file));
-buildHub(articles);
-buildSitemap(articles);
-console.log(`עודכנו ${articles.length} מאמרים, העמוד המרכזי ו-sitemap.xml`);
-articles.forEach((a) => console.log(`  ${a.published}  ${a.title}`));
+const published = all.filter((a) => !a.draft);
+buildHub(SHOW_DRAFTS ? all : published);
+buildSitemap(published); // טיוטות אף פעם לא נכנסות ל-sitemap
+console.log(`עודכנו ${all.length} מאמרים (${published.length} מפורסמים), העמוד המרכזי ו-sitemap.xml`);
+all.forEach((a) => console.log(`  ${a.published}  ${a.draft ? "[טיוטה] " : ""}${a.title}`));
+if (SHOW_DRAFTS) console.log("⚠️  עמוד המאמרים כולל עכשיו גם טיוטות. לפני פרסום – להריץ שוב בלי --drafts.");
