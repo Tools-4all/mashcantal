@@ -2,15 +2,8 @@
 <html lang="he" dir="rtl">
 
 <head>
-  <!-- Google tag (gtag.js) – Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B3DCERWSRY"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-B3DCERWSRY');
-  </script>
+  <!-- מדידה: Google Analytics 4 + Meta Pixel + הודעת עוגיות (הכול בקובץ tracking.js) -->
+  <script src="tracking.js?v=20261206"></script>
   <meta charset="UTF-8" />
 
   <!-- Primary SEO -->
@@ -56,7 +49,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="style.css?v=20261112" />
   <link rel="stylesheet" href="home.css?v=20261112" />
-  <link rel="stylesheet" href="sendMail.css?v=20261112">
+  <link rel="stylesheet" href="sendMail.css?v=20261206">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 </head>
@@ -495,6 +488,13 @@
           <div class="form-group full">
 
             <textarea placeholder="הודעה" name="message"></textarea>
+          </div>
+
+          <!-- תיבת הסכמה – חובה -->
+          <div class="form-group full form-consent">
+            <input id="consent-home" type="checkbox" name="הסכמה ליצירת קשר ולמדיניות הפרטיות" value="כן" required
+              oninvalid="this.setCustomValidity('כדי לשלוח, צריך לסמן את תיבת ההסכמה')" onchange="this.setCustomValidity('')">
+            <label for="consent-home">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</label>
           </div>
 
           <button class="contact-btn" type="submit">שלחו פרטים</button>

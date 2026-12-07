@@ -771,8 +771,260 @@ html {
     text-align: center;
 }
 
+/* ===== רכיבי מאמר: בקצרה, תיבות הדגשה, סרטון, כלי ===== */
+
+/* תיבת "בקצרה" – בראש המאמר */
+.a-tldr {
+    background: var(--a-navy);
+    color: #fff;
+    border-radius: var(--a-radius);
+    padding: 20px 24px;
+    margin: 8px 0 24px;
+}
+
+.a-tldr-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--a-light-blue);
+    margin: 0 0 8px;
+}
+
+.a-tldr ul {
+    margin: 0;
+    padding-inline-start: 20px;
+    display: grid;
+    gap: 6px;
+    line-height: 1.7;
+}
+
+/* תיבות הדגשה – בסיס משותף */
+.a-box {
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 8px 0 24px;
+    border: 1px solid;
+    border-inline-start-width: 5px;
+}
+
+.a-body .a-box p {
+    margin-bottom: 8px;
+}
+
+.a-body .a-box p:last-child {
+    margin-bottom: 0;
+}
+
+.a-body .a-box .a-box-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* טיפ – ירוק */
+.a-box-tip {
+    background: #f0fdf4;
+    border-color: #86efac;
+    border-inline-start-color: #15803d;
+}
+
+.a-box-tip .a-box-title {
+    color: #166534;
+}
+
+/* טעות נפוצה – כתום */
+.a-box-mistake {
+    background: #fff7ed;
+    border-color: #fdba74;
+    border-inline-start-color: #c2410c;
+}
+
+.a-box-mistake .a-box-title {
+    color: #9a3412;
+}
+
+/* טבלת מספרים – כחול */
+.a-box-table {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    border-inline-start-color: var(--a-blue);
+}
+
+.a-box-table .a-box-title {
+    color: var(--a-blue-dark);
+}
+
+.a-body .a-box-table table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    background: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.a-body .a-box-table th,
+.a-body .a-box-table td {
+    padding: 8px 10px;
+    line-height: 1.5;
+}
+
+/* מספר + ₪ תמיד באותה שורה */
+.a-body .a-box-table td {
+    white-space: nowrap;
+}
+
+/* סרטון מוטמע (יוטיוב / אינסטגרם) */
+.a-video {
+    margin: 8px 0 28px;
+}
+
+.a-video-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+}
+
+.a-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.a-video-frame.is-wide {
+    aspect-ratio: 16 / 9;
+}
+
+.a-video-frame.is-vertical {
+    aspect-ratio: 9 / 16;
+    max-width: 360px;
+    margin-inline: auto;
+}
+
+.a-video-frame.is-instagram {
+    aspect-ratio: 4 / 7;
+    max-width: 400px;
+    margin-inline: auto;
+    background: #fff;
+    border: 1px solid var(--a-line);
+}
+
+.a-video figcaption {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--a-muted);
+    margin-top: 8px;
+}
+
+.a-video-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    background: var(--a-bg);
+    color: var(--a-muted);
+    font-weight: 600;
+}
+
+/* כרטיס כלי – קישור למחשבון באתר */
+.a-tool {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--a-white);
+    border: 1px solid var(--a-line);
+    border-radius: var(--a-radius);
+    padding: 18px 20px;
+    margin: 8px 0 28px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.a-tool-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--a-gradient);
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.a-tool-text {
+    flex: 1;
+}
+
+.a-body .a-tool-text p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    color: var(--a-muted);
+}
+
+.a-body .a-tool-text .a-tool-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--a-ink);
+}
+
+.a-body .a-tool-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--a-ink);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    transition: background 0.15s ease;
+}
+
+.a-body .a-tool-btn:hover {
+    background: var(--a-blue);
+}
+
+.a-tool-btn:focus-visible,
+.a-cta-btn:focus-visible {
+    outline: 3px solid var(--a-light-blue);
+    outline-offset: 3px;
+}
+
 /* ---------- טלפון ---------- */
 @media (max-width: 600px) {
+    .a-tool {
+        flex-wrap: wrap;
+    }
+
+    .a-body .a-tool-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .a-tldr {
+        padding: 18px;
+    }
+
+    .a-box {
+        padding: 14px 14px;
+    }
+
+    .a-body .a-box-table table {
+        font-size: 0.88rem;
+    }
+
+    .a-body .a-box-table th,
+    .a-body .a-box-table td {
+        padding: 6px 7px;
+    }
+
     .a-hero {
         padding: 40px 16px 52px;
     }

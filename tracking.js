@@ -1,0 +1,173 @@
+/**
+ * tracking.js – קוד מדידה משותף לכל עמודי האתר
+ * ------------------------------------------------
+ * קובץ אחד שמותקן בראש (<head>) של כל עמוד, ומטפל ב:
+ *  1. Google Analytics 4 (G-B3DCERWSRY)
+ *  2. Meta Pixel (1163759366245660)
+ *  3. הודעת העוגיות בתחתית המסך ("הבנתי" / "לא, תודה")
+ *  4. אירוע ליד: window.finantzaTrackLead("שם העמוד")
+ *
+ * איך זה עובד עם ההסכמה:
+ *  - לפני שהגולש בחר: GA4 פועל בלי עוגיות (Consent Mode – רק ספירה אנונימית), והפיקסל של מטא לא נטען בכלל.
+ *  - "הבנתי": GA4 עובר למדידה מלאה, והפיקסל של מטא נטען.
+ *  - "לא, תודה": נשאר כמו לפני הבחירה – בלי עוגיות מדידה ופרסום, בלי פיקסל.
+ *  - הבחירה נשמרת בדפדפן של הגולש לשנה. לשינוי: window.finantzaCookieSettings()
+ *
+ * כדי להחליף מזהה – משנים רק את שתי השורות הבאות.
+ */
+(function () {
+    var GA4_ID = "G-B3DCERWSRY";
+    var META_PIXEL_ID = "1163759366245660";
+    // הפיקסל של מטא כבוי עד שעורך הדין יאשר את מדיניות הפרטיות המעודכנת (ענף privacy-update).
+    // להפעלה: לשנות ל-true, ובאותו פרסום לעדכן את privacy.html.
+    var META_PIXEL_ENABLED = false;
+    var CONSENT_KEY = "finantza_consent";
+    var CONSENT_DAYS = 365;
+
+    // כתובות יחסיות לקובץ הזה, כדי שיעבדו גם מעמודים בתוך תיקיות (למשל articles/)
+    var scriptSrc = (document.currentScript && document.currentScript.src) || location.href;
+    var PRIVACY_URL = new URL("privacy.html", scriptSrc).href;
+
+    // ===== קריאת ההסכמה השמורה =====
+    function readConsent() {
+        try {
+            var saved = JSON.parse(localStorage.getItem(CONSENT_KEY) || "null");
+            if (!saved || !saved.value) return null;
+            if (Date.now() - saved.time > CONSENT_DAYS * 864e5) return null; // פג תוקף – שואלים שוב
+            return saved.value; // "granted" או "denied"
+        } catch (e) { return null; }
+    }
+
+    function saveConsent(value) {
+        try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: value, time: Date.now() })); } catch (e) {}
+    }
+
+    var consent = readConsent();
+
+    // ===== Google Analytics 4 + Consent Mode =====
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+    var granted = consent === "granted";
+    gtag("consent", "default", {
+        analytics_storage: granted ? "granted" : "denied",
+        ad_storage: granted ? "granted" : "denied",
+        ad_user_data: granted ? "granted" : "denied",
+        ad_personalization: granted ? "granted" : "denied",
+        wait_for_update: 500
+    });
+    gtag("js", new Date());
+    gtag("config", GA4_ID);
+
+    var ga = document.createElement("script");
+    ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+    document.head.appendChild(ga);
+
+    // ===== Meta Pixel – נטען רק אחרי הסכמה =====
+    var pixelLoaded = false;
+    function loadMetaPixel() {
+        if (pixelLoaded || !META_PIXEL_ENABLED) return;
+        pixelLoaded = true;
+        /* קוד הבסיס הרשמי של Meta Pixel */
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0";
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+        }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        fbq("init", META_PIXEL_ID);
+        fbq("track", "PageView");
+    }
+
+    if (granted) loadMetaPixel();
+
+    function grant() {
+        saveConsent("granted");
+        gtag("consent", "update", {
+            analytics_storage: "granted",
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted"
+        });
+        loadMetaPixel();
+    }
+
+    function deny() {
+        saveConsent("denied");
+        gtag("consent", "update", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+        });
+        // אם הפיקסל כבר נטען בעמוד הזה (הגולש שינה את דעתו) – מפסיקים לשלוח אליו
+        if (typeof window.fbq === "function") window.fbq("consent", "revoke");
+    }
+
+    // ===== אירוע ליד – נקרא מעמודי התודה ומהטפסים =====
+    window.finantzaTrackLead = function (source) {
+        try {
+            gtag("event", "generate_lead", { lead_source: source || "" });
+            if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: source || "" });
+        } catch (e) { /* מעקב לא אמור לשבור את העמוד */ }
+    };
+
+    // ===== הודעת העוגיות =====
+    var CSS =
+        "#cookie-banner{position:fixed;inset-inline:12px;bottom:12px;z-index:1000;max-width:760px;margin-inline:auto;" +
+        "background:#0f172a;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.35);" +
+        "display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-family:Heebo,system-ui,sans-serif;" +
+        "font-size:15px;line-height:1.5;direction:rtl;text-align:right}" +
+        "#cookie-banner p{flex:1 1 300px;margin:0;color:#fff}" +
+        "#cookie-banner a{color:#bfdbfe;text-decoration:underline}" +
+        "#cookie-banner .cb-btns{display:flex;gap:8px;flex:0 0 auto}" +
+        "#cookie-banner button{font:inherit;font-weight:700;border-radius:999px;padding:9px 20px;cursor:pointer;border:1.5px solid #fff}" +
+        "#cookie-banner .cb-ok{background:#fff;color:#0f172a}" +
+        "#cookie-banner .cb-no{background:transparent;color:#fff}" +
+        "#cookie-banner button:focus-visible,#cookie-banner a:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}" +
+        "@media(max-width:520px){#cookie-banner .cb-btns{width:100%}#cookie-banner button{flex:1}}";
+
+    function showBanner() {
+        if (document.getElementById("cookie-banner")) return;
+
+        if (!document.getElementById("cookie-banner-style")) {
+            var style = document.createElement("style");
+            style.id = "cookie-banner-style";
+            style.textContent = CSS;
+            document.head.appendChild(style);
+        }
+
+        var box = document.createElement("div");
+        box.id = "cookie-banner";
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", "הודעה על עוגיות");
+        box.innerHTML =
+            '<p>האתר משתמש בעוגיות ' + (META_PIXEL_ENABLED ? "למדידה ולפרסום" : "למדידה") + '. פרטים ב<a href="' + PRIVACY_URL + '">מדיניות הפרטיות</a>.</p>' +
+            '<div class="cb-btns">' +
+            '<button type="button" class="cb-ok">הבנתי</button>' +
+            '<button type="button" class="cb-no">לא, תודה</button>' +
+            "</div>";
+
+        box.querySelector(".cb-ok").addEventListener("click", function () { grant(); box.remove(); });
+        box.querySelector(".cb-no").addEventListener("click", function () { deny(); box.remove(); });
+        document.body.appendChild(box);
+    }
+
+    // מאפשר לגולש לשנות את הבחירה (למשל מכפתור בעמוד מדיניות הפרטיות)
+    window.finantzaCookieSettings = function () {
+        var old = document.getElementById("cookie-banner");
+        if (old) old.remove();
+        showBanner();
+        var first = document.querySelector("#cookie-banner button");
+        if (first) first.focus();
+    };
+
+    if (!consent) {
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner);
+        else showBanner();
+    }
+})();

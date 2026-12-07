@@ -4,38 +4,31 @@
     ============================================================
     תבנית מאמר – FINANTZA
     ============================================================
-    איך יוצרים מאמר חדש:
+    איך יוצרים מאמר חדש (הסבר מלא: articles/HOW-TO-ADD.md):
     1. מעתיקים את הקובץ הזה לתיקייה articles/ עם שם באנגלית, באותיות קטנות ומקפים,
        למשל: articles/mortgage-refinance.html  (השם הזה יהיה הכתובת של המאמר).
     2. ממלאים רק את המקומות שמסומנים "למלא":
-       תקציר, תאריך פרסום, נושא, מילות מפתח, כותרת H1, גוף המאמר (סעיפים עם H2) ושאלות נפוצות.
+       תקציר, תאריך פרסום, נושא, מילות מפתח, כותרת H1, תיבת "בקצרה", גוף המאמר (סעיפים עם H2,
+       תיבות הדגשה, סרטון וכלי) ושאלות נפוצות. בלי תמונות.
     3. מריצים:  node tools/build-articles.mjs
        הסקריפט ממלא לבד את: כותרת הלשונית, תגיות שיתוף, שורת "טל צדוק | תאריך",
-       תוכן העניינים, שני כפתורי ההנעה לפעולה, הנתונים המובנים לגוגל (Article + FAQ),
-       ומוסיף את המאמר לעמוד המאמרים ול-sitemap.xml.
+       תוכן העניינים, נגן הסרטון, שני כפתורי ההנעה לפעולה (באמצע – לשיחת היכרות, בסוף – לעמוד המחשבונים),
+       הנתונים המובנים לגוגל (Article + FAQ), ומוסיף את המאמר לעמוד המאמרים ול-sitemap.xml.
     לא לערוך ידנית את האזורים שמסומנים AUTO – הם נכתבים מחדש בכל הרצה.
     קבצים ששמם מתחיל ב-"_" (כמו התבנית הזו) לא מתפרסמים ברשימה.
 -->
 
 <head>
-  <!-- Google tag (gtag.js) – Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B3DCERWSRY"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-B3DCERWSRY');
-  </script>
+  <!-- מדידה: Google Analytics 4 + Meta Pixel + הודעת עוגיות (הכול בקובץ tracking.js) -->
+  <script src="../tracking.js?v=20261206"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="index, follow" />
     <link rel="icon" href="../favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="../apple-icon.png" />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="stylesheet" href="../style.css" />
-    <link rel="stylesheet" href="../articles.css" />
+    <link rel="stylesheet" href="../articles.css?v=20261206" />
 
     <!-- למלא (1): תקציר של משפט-שניים. מופיע בעמוד המאמרים ובתוצאות גוגל -->
     <meta name="description" content="תקציר קצר של המאמר: על מה הוא ומה הקורא ירוויח ממנו." />
@@ -51,8 +44,9 @@
     <!-- למלא (2ב): מילות מפתח לחיפוש, מופרדות בפסיקים (גם מילים שלא מופיעות בכותרת) -->
     <meta name="keywords" content="משכנתא, דירה ראשונה" />
 
-    <!-- רשות: תמונה משלכם לקובייה במקום הגרפיקה האוטומטית (לשמור בתיקייה images/) -->
-    <!-- <meta name="finantza:cover" content="../images/my-cover.jpg" /> -->
+    <!-- טיוטה: כל עוד השורה הזו קיימת, המאמר לא מופיע בגוגל, בעמוד המאמרים וב-sitemap.
+         מפרסמים = מוחקים את השורה ומריצים שוב את הסקריפט -->
+    <meta name="finantza:draft" content="true" />
 
     <!-- AUTO:HEAD --><!-- /AUTO:HEAD -->
 </head>
@@ -119,15 +113,33 @@
         <h1>כותרת המאמר</h1>
         <p class="a-byline"><!-- AUTO:BYLINE --><!-- /AUTO:BYLINE --></p>
 
+        <!-- למלא (3א): תיבת "בקצרה" – עד 3 שורות שמסכמות את כל המאמר -->
+        <aside class="a-tldr" aria-label="בקצרה">
+            <p class="a-tldr-title">בקצרה</p>
+            <ul>
+                <li>שורה ראשונה של הסיכום.</li>
+                <li>שורה שנייה של הסיכום.</li>
+                <li>שורה שלישית של הסיכום.</li>
+            </ul>
+        </aside>
+
         <!-- AUTO:TOC --><!-- /AUTO:TOC -->
 
         <!-- למלא (4): גוף המאמר. כל סעיף מתחיל ב-H2 (הוא ייכנס לתוכן העניינים).
-             כפתור האמצע נכנס לבד לפני הסעיף האמצעי. כדי לקבוע מיקום אחר – לשים במקום הרצוי הערה שתוכנה CTA בלבד. -->
+             כפתור האמצע נכנס לבד לפני הסעיף האמצעי. כדי לקבוע מיקום אחר – לשים במקום הרצוי הערה שתוכנה CTA בלבד.
+             בלי תמונות. אפשר להוסיף לאורך המאמר את הרכיבים שבהמשך (תיבות הדגשה, סרטון, כלי) –
+             מוחקים את מה שלא צריך. -->
         <div class="a-body">
             <p>פסקת פתיחה: מה הבעיה, למי המאמר מיועד ומה יקבלו ממנו.</p>
 
             <h2>כותרת הסעיף הראשון</h2>
             <p>תוכן הסעיף.</p>
+
+            <!-- תיבת הדגשה: טיפ -->
+            <aside class="a-box a-box-tip" aria-label="טיפ">
+                <p class="a-box-title"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> טיפ</p>
+                <p>טקסט הטיפ.</p>
+            </aside>
 
             <h2>כותרת הסעיף השני</h2>
             <p>תוכן הסעיף.</p>
@@ -136,8 +148,45 @@
                 <li>נקודה</li>
             </ul>
 
+            <!-- תיבת הדגשה: טעות נפוצה -->
+            <aside class="a-box a-box-mistake" aria-label="טעות נפוצה">
+                <p class="a-box-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> טעות נפוצה</p>
+                <p>מה הטעות, ומה עושים במקום.</p>
+            </aside>
+
+            <!-- סרטון: מדביקים ב-data-url קישור מיוטיוב או מאינסטגרם. data-caption – כיתוב קצר (רשות).
+                 הסקריפט ממלא את הנגן לבד. בלי קישור מופיע מקום שמור [סרטון]. -->
+            <figure class="a-video" data-url="[סרטון]" data-caption=""></figure>
+
             <h2>כותרת הסעיף השלישי</h2>
             <p>תוכן הסעיף.</p>
+
+            <!-- תיבת הדגשה: טבלת מספרים קטנה (עד 4–5 שורות) -->
+            <aside class="a-box a-box-table" aria-label="במספרים">
+                <p class="a-box-title"><i class="fa-solid fa-table" aria-hidden="true"></i> במספרים</p>
+                <table>
+                    <thead>
+                        <tr><th scope="col">עמודה</th><th scope="col">עמודה</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ערך</td><td>ערך</td></tr>
+                        <tr><td>ערך</td><td>ערך</td></tr>
+                    </tbody>
+                </table>
+            </aside>
+
+            <!-- כלי: כרטיס שמקשר לכלי באתר. כלים קיימים:
+                 ../calculator.html            – לאן הכסף שלכם הולך?
+                 ../calculators.html#general   – מחשבון ריבית קבועה
+                 ../calculators.html#cpi       – תחזית הצמדה למדד -->
+            <aside class="a-tool" aria-label="כלי באתר">
+                <span class="a-tool-icon" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span>
+                <div class="a-tool-text">
+                    <p class="a-tool-title">לאן הכסף שלכם הולך?</p>
+                    <p>מחשבון של 3 דקות שמראה מה נשאר לכם בסוף החודש.</p>
+                </div>
+                <a class="a-tool-btn" href="../calculator.html">למחשבון <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+            </aside>
 
             <h2>לסיכום</h2>
             <p>שורה תחתונה למעשה.</p>
@@ -163,8 +212,6 @@
             </details>
         </section>
 
-        <!-- AUTO:CTA-END --><!-- /AUTO:CTA-END -->
-
         <aside class="a-author" aria-label="על הכותב">
             <div class="a-author-mark" aria-hidden="true">ט״צ</div>
             <div>
@@ -173,7 +220,10 @@
             </div>
         </aside>
 
-        <p class="a-disclaimer">המידע במאמר הוא כללי ואינו מהווה ייעוץ אישי</p>
+        <p class="a-disclaimer">המידע במאמר כללי ואינו מהווה ייעוץ אישי.</p>
+
+        <!-- כפתור סוף המאמר – לעמוד המחשבונים (נוצר אוטומטית) -->
+        <!-- AUTO:CTA-END --><!-- /AUTO:CTA-END -->
     </main>
 
     <footer class="site-footer">
