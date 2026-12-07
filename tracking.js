@@ -18,6 +18,9 @@
 (function () {
     var GA4_ID = "G-B3DCERWSRY";
     var META_PIXEL_ID = "1163759366245660";
+    // הפיקסל של מטא כבוי עד שעורך הדין יאשר את מדיניות הפרטיות המעודכנת (ענף privacy-update).
+    // להפעלה: לשנות ל-true, ובאותו פרסום לעדכן את privacy.html.
+    var META_PIXEL_ENABLED = false;
     var CONSENT_KEY = "finantza_consent";
     var CONSENT_DAYS = 365;
 
@@ -64,7 +67,7 @@
     // ===== Meta Pixel – נטען רק אחרי הסכמה =====
     var pixelLoaded = false;
     function loadMetaPixel() {
-        if (pixelLoaded) return;
+        if (pixelLoaded || !META_PIXEL_ENABLED) return;
         pixelLoaded = true;
         /* קוד הבסיס הרשמי של Meta Pixel */
         !function (f, b, e, v, n, t, s) {
@@ -143,7 +146,7 @@
         box.setAttribute("role", "region");
         box.setAttribute("aria-label", "הודעה על עוגיות");
         box.innerHTML =
-            '<p>האתר משתמש בעוגיות למדידה ולפרסום. פרטים ב<a href="' + PRIVACY_URL + '">מדיניות הפרטיות</a>.</p>' +
+            '<p>האתר משתמש בעוגיות ' + (META_PIXEL_ENABLED ? "למדידה ולפרסום" : "למדידה") + '. פרטים ב<a href="' + PRIVACY_URL + '">מדיניות הפרטיות</a>.</p>' +
             '<div class="cb-btns">' +
             '<button type="button" class="cb-ok">הבנתי</button>' +
             '<button type="button" class="cb-no">לא, תודה</button>' +
