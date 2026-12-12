@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="campaign.css?v=20261212" />
+    <link rel="stylesheet" href="campaign.css?v=20261213" />
 </head>
 
 <body>
@@ -154,7 +154,7 @@
                         <!-- תיבת הסכמה – חובה -->
                         <div class="consent">
                             <input id="consent" type="checkbox" name="הסכמה ליצירת קשר" value="כן" required aria-required="true" aria-describedby="consent-error">
-                            <label for="consent">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</label>
+                            <label for="consent">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>.</label>
                         </div>
                         <span class="field-error full" id="consent-error" style="grid-column: 1 / -1;"></span>
 
@@ -279,7 +279,7 @@
                 submitBtn.disabled = false;
                 submitBtn.textContent = "לשיחת התאמה חינם";
                 document.getElementById("form-error").innerHTML =
-                    'משהו השתבש בשליחה. נסו שוב, או כתבו לנו <a href="https://wa.me/972559971294" target="_blank" rel="noopener">בוואטסאפ</a>.';
+                    'משהו השתבש בשליחה. נסו שוב, או כתבו לנו <a href="https://wa.me/972559971294" target="_blank" rel="noopener">בוואטסאפ<span class="visually-hidden"> (נפתח בחלון חדש)</span></a>.';
             }
         });
     </script>
