@@ -15,6 +15,8 @@
   <meta name="author" content="טל צדוק - ייעוץ משכנתאות" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="uYddIKWNz_goC2FM6FZ85zVT84vcJm3UNwKPUu1sb1o" />
+  <!-- אימות דומיין של Meta (Business "משכנתל"): להדביק כאן, במקום השורה הזאת, את תגית ה-meta מ-Meta Business.
+       Meta בודקת רק את דף הבית, ולכן מספיק שהתגית תהיה בקובץ הזה. -->
 
   <!-- Mobile -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +26,7 @@
   <meta name="language" content="Hebrew" />
 
   <!-- Canonical -->
-  <link rel="canonical" href="https://Finantza.com/" />
+  <link rel="canonical" href="https://finantza.co.il/" />
 
   <!-- Favicon / Logo -->
   <link rel="icon" href="/favicon.ico" type="image/x-icon" />
@@ -35,7 +37,7 @@
   <meta property="og:title" content="FINANTZA - ליווי כלכלי וייעוץ משכנתאות" />
   <meta property="og:description"
     content="ייעוץ וליווי משכנתאות מקצועי ואישי על ידי טל צדוק. התאמת משכנתא חכמה לדירה ראשונה, מחזור משכנתא, שיפור דיור ותוכניות זכאות במטרה לחסוך עשרות ואף מאות אלפי שקלים לאורך חיי ההלוואה." />
-  <meta property="og:url" content="https://Finantza.com/" />
+  <meta property="og:url" content="https://finantza.co.il/" />
   <meta property="og:locale" content="he_IL" />
 
   <!-- Twitter Card -->
@@ -453,6 +455,7 @@
         <h3 id="contactTitle" style="margin-bottom: 20px;">השאירו פרטים ונתאים עבורכם את המסלול הנכון ביותר</h3>
 
         <form class="contact-form" id="contact-form" action="https://formspree.io/f/xpqyanzg" method="POST">
+          <input type="hidden" name="_subject" value="ליד חדש – דף הבית">
 
           <div class="form-group">
 
@@ -747,6 +750,9 @@
       });
 
       if (response.ok) {
+
+        // אירוע ליד (GA4: generate_lead) – אותו אירוע כמו בטופס עמוד הקמפיין
+        if (window.finantzaTrackLead) window.finantzaTrackLead("home");
 
         const title = document.getElementById("contactTitle");
         if (title) title.remove();

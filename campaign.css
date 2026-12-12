@@ -160,6 +160,7 @@ section { padding: 80px 0; }
 }
 
 .hero .btn { margin-top: 34px; }
+.hero p.hero-note { font-size: 15px; margin-top: 12px; }
 
 /* ===== למי זה מתאים ===== */
 .fit { background: var(--white); }

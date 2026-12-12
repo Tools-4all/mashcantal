@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="campaign.css?v=20261206" />
+    <link rel="stylesheet" href="campaign.css?v=20261212" />
 </head>
 
 <body>
@@ -39,7 +39,7 @@
             <a href="index.html" aria-label="FINANTZA – לדף הבית"><img src="logo.png" alt="FINANTZA"></a>
             <div class="header-actions">
                 <a class="header-phone" href="tel:0559971294" aria-label="התקשרו: 055-9971294"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>055-9971294</span></a>
-                <a class="btn btn-primary header-cta" href="#form">לבדיקת היתכנות חינם</a>
+                <a class="btn btn-primary header-cta" href="#form">לשיחת התאמה חינם</a>
             </div>
         </div>
     </header>
@@ -51,7 +51,9 @@
             <div class="container">
                 <h1>מתכננים דירה ראשונה?</h1>
                 <p>הדרך שלכם לדירה, מאפס חיסכון ועד המשכנתא.</p>
-                <a class="btn btn-primary" href="#form">לבדיקת היתכנות חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+                <a class="btn btn-primary" href="#form">לשיחת התאמה חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+                <!-- שורה מתחת לכפתור: הטקסט הסופי מהקופירייטר יגיע עד 15/12 -->
+                <p class="hero-note">[טקסט מהקופירייטר]</p>
             </div>
         </section>
 
@@ -103,7 +105,7 @@
                 </ol>
                 <!-- 6. כפתור לפעולה – מכסה את שלבים 3–4 -->
                 <div class="steps-cta">
-                    <a class="btn btn-dark" href="#form">לבדיקת היתכנות חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+                    <a class="btn btn-dark" href="#form">לשיחת התאמה חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
                 </div>
             </div>
         </section>
@@ -156,7 +158,7 @@
                         </div>
                         <span class="field-error full" id="consent-error" style="grid-column: 1 / -1;"></span>
 
-                        <button class="btn btn-dark" type="submit" id="submitBtn">לבדיקת היתכנות חינם</button>
+                        <button class="btn btn-dark" type="submit" id="submitBtn">לשיחת התאמה חינם</button>
                         <p class="form-note form-error" id="form-error" role="alert"></p>
                     </form>
                 </div>
@@ -275,7 +277,7 @@
                 window.location.href = THANKS_PAGE;
             } catch (err) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = "לבדיקת היתכנות חינם";
+                submitBtn.textContent = "לשיחת התאמה חינם";
                 document.getElementById("form-error").innerHTML =
                     'משהו השתבש בשליחה. נסו שוב, או כתבו לנו <a href="https://wa.me/972559971294" target="_blank" rel="noopener">בוואטסאפ</a>.';
             }

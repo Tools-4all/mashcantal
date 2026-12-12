@@ -27,6 +27,9 @@ form.addEventListener("submit", async function (e) {
 
     if (response.ok) {
 
+        // אירוע ליד (GA4: generate_lead) – אותו אירוע כמו בטופס עמוד הקמפיין
+        if (window.finantzaTrackLead) window.finantzaTrackLead("contact");
+
         if (document.getElementById("contactTitle")) {
             document.getElementById("contactTitle").remove();
         }
