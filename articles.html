@@ -43,7 +43,26 @@
   },
   "mainEntity": {
     "@type": "ItemList",
-    "itemListElement": []
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://finantza.co.il/articles/loans-and-mortgage.html",
+        "name": "הלוואות ומשכנתא: מה הלוואה של היום עושה למשכנתא של מחר"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://finantza.co.il/articles/how-to-build-a-family-budget.html",
+        "name": "איך בונים תקציב משפחתי שמשאיר מקום גם לחיים"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "url": "https://finantza.co.il/articles/how-to-save-for-an-apartment.html",
+        "name": "איך לחסוך לדירה: 3 צעדים לחיסכון שקורה מעצמו"
+      }
+    ]
   }
 }
 </script>
@@ -111,9 +130,76 @@
 
         <div class="a-list-wrap">
             <!-- החיפוש, הנושאים ורשימת המאמרים נבנים אוטומטית מתוך התיקייה articles/ – לא לערוך ידנית -->
-            <!-- AUTO:FILTERS --><!-- /AUTO:FILTERS -->
+            <!-- AUTO:FILTERS -->
+            <div class="a-search" role="search">
+                <h2 class="a-search-title">על מה תרצו לקרוא?</h2>
+                <form class="a-search-box" action="articles.html" onsubmit="return false">
+                    <label for="a-q" class="visually-hidden">חיפוש מאמרים</label>
+                    <input id="a-q" name="q" type="search" placeholder="חפשו נושא, למשל: מחזור משכנתא" autocomplete="off" />
+                    <button type="submit" aria-label="חיפוש"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+                <div class="a-chips" role="group" aria-label="סינון לפי נושא">
+                    <button type="button" class="a-chip is-active" data-cat="" aria-pressed="true">כל המאמרים (3)</button>
+                    <button type="button" class="a-chip" data-cat="תכנון כלכלי" aria-pressed="false">תכנון כלכלי (2)</button>
+                    <button type="button" class="a-chip" data-cat="משכנתא" aria-pressed="false">משכנתא (1)</button>
+                </div>
+            </div>
+            <!-- /AUTO:FILTERS -->
             <!-- AUTO:LIST -->
-            <div class="a-empty">המאמרים הראשונים בדרך. בינתיים אפשר <a href="landingPage.html">לקבוע שיחת היכרות ללא עלות</a>.</div>
+            <p class="a-status" id="a-status" aria-live="polite"></p>
+            <ol class="a-grid" id="a-grid">
+                <li data-cat="משכנתא" data-text="הלוואות ומשכנתא מה הלוואה של היום עושה למשכנתא של מחר הלוואה שלוקחים היום משפיעה גם על המשכנתא שתקבלו מחר וגם על החיסכון לדירה במאמר הזה תראו איך הבנק מחשב את ההחזרים שלכם ומה כדאי לבדוק לפני שחותמים על הלוואה חדשה משכנתא הלוואות ומשכנתא">
+                    <article class="a-card">
+                        <div class="a-cover v-navy" aria-hidden="true">
+                            <span class="a-cover-badge">משכנתא</span>
+                            <span class="a-cover-medal"><i class="fa-solid fa-house"></i></span>
+                            <span class="a-cover-coin c1">₪</span><span class="a-cover-coin c2">%</span><span class="a-cover-coin c3">₪</span>
+                            <i class="fa-solid fa-house a-cover-ghost"></i>
+                        </div>
+                        <div class="a-card-body">
+                            <time datetime="2026-12-17">17 בדצמבר 2026</time>
+                            <h2><a href="articles/loans-and-mortgage.html">הלוואות ומשכנתא: מה הלוואה של היום עושה למשכנתא של מחר</a></h2>
+                            <p>הלוואה שלוקחים היום משפיעה גם על המשכנתא שתקבלו מחר וגם על החיסכון לדירה. במאמר הזה תראו איך הבנק מחשב את ההחזרים שלכם, ומה כדאי לבדוק לפני שחותמים על הלוואה חדשה.</p>
+                            <span class="a-more" aria-hidden="true">לקריאת המאמר <i class="fa-solid fa-angles-left"></i></span>
+                        </div>
+                    </article>
+                </li>
+                <li data-cat="תכנון כלכלי" data-text="איך בונים תקציב משפחתי שמשאיר מקום גם לחיים תקציב שמוחק את הבילויים נשבר אחרי חודש ואיתו גם החיסכון במאמר איך בונים תקציב משפחתי עם שורה לכל מטרה כולל טיסה לחול ובאיזה סדר הכסף יוצא ביום המשכורת תכנון כלכלי איך בונים תקציב משפחתי">
+                    <article class="a-card">
+                        <div class="a-cover v-light" aria-hidden="true">
+                            <span class="a-cover-badge">תכנון כלכלי</span>
+                            <span class="a-cover-medal"><i class="fa-solid fa-piggy-bank"></i></span>
+                            <span class="a-cover-coin c1">₪</span><span class="a-cover-coin c2">%</span><span class="a-cover-coin c3">₪</span>
+                            <i class="fa-solid fa-piggy-bank a-cover-ghost"></i>
+                        </div>
+                        <div class="a-card-body">
+                            <time datetime="2026-12-10">10 בדצמבר 2026</time>
+                            <h2><a href="articles/how-to-build-a-family-budget.html">איך בונים תקציב משפחתי שמשאיר מקום גם לחיים</a></h2>
+                            <p>תקציב שמוחק את הבילויים נשבר אחרי חודש, ואיתו גם החיסכון. במאמר: איך בונים תקציב משפחתי עם שורה לכל מטרה, כולל טיסה לחו&quot;ל, ובאיזה סדר הכסף יוצא ביום המשכורת.</p>
+                            <span class="a-more" aria-hidden="true">לקריאת המאמר <i class="fa-solid fa-angles-left"></i></span>
+                        </div>
+                    </article>
+                </li>
+                <li data-cat="תכנון כלכלי" data-text="איך לחסוך לדירה 3 צעדים לחיסכון שקורה מעצמו חיסכון לדירה לא נבנה ממה שנשאר בסוף החודש אלא ממה שיוצא ראשון ביום המשכורת במאמר כמה הון עצמי צריך איך מחשבים סכום חודשי ואיך גורמים לחיסכון לקרות מעצמו תכנון כלכלי איך לחסוך לדירה">
+                    <article class="a-card">
+                        <div class="a-cover v-light" aria-hidden="true">
+                            <span class="a-cover-badge">תכנון כלכלי</span>
+                            <span class="a-cover-medal"><i class="fa-solid fa-piggy-bank"></i></span>
+                            <span class="a-cover-coin c1">₪</span><span class="a-cover-coin c2">%</span><span class="a-cover-coin c3">₪</span>
+                            <i class="fa-solid fa-piggy-bank a-cover-ghost"></i>
+                        </div>
+                        <div class="a-card-body">
+                            <time datetime="2026-12-07">7 בדצמבר 2026</time>
+                            <h2><a href="articles/how-to-save-for-an-apartment.html">איך לחסוך לדירה: 3 צעדים לחיסכון שקורה מעצמו</a></h2>
+                            <p>חיסכון לדירה לא נבנה ממה שנשאר בסוף החודש, אלא ממה שיוצא ראשון ביום המשכורת. במאמר: כמה הון עצמי צריך, איך מחשבים סכום חודשי, ואיך גורמים לחיסכון לקרות מעצמו.</p>
+                            <span class="a-more" aria-hidden="true">לקריאת המאמר <i class="fa-solid fa-angles-left"></i></span>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+            <div class="a-empty" id="a-noresults" hidden>
+                לא מצאנו מאמר שמתאים לחיפוש. <a href="landingPage.html?utm_source=articles&amp;utm_medium=search-empty">אפשר פשוט לשאול אותי בשיחת היכרות ללא עלות</a>.
+            </div>
             <!-- /AUTO:LIST -->
         </div>
     </main>

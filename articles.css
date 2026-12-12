@@ -1102,3 +1102,85 @@ html {
         text-align: center;
     }
 }
+
+/* ===== רכיבים למאמרים שנכתבו בפורמט החדש: טבלה נגללת, "קראו גם", מקורות ===== */
+
+/* טבלה רחבה נגללת אופקית בנייד, במקום לשבור את העמוד */
+.a-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 0 12px;
+}
+
+/* העמודה הראשונה (תיאור השורה) יכולה לרדת שורה */
+.a-body .a-box-table td:first-child,
+.a-body .a-box-table tbody th {
+    white-space: normal;
+    text-align: start;
+}
+
+.a-body .a-box-table .a-table-scroll + p {
+    font-size: 0.92rem;
+    color: var(--a-text);
+}
+
+/* כרטיס "קראו גם" */
+.a-related {
+    border: 1px solid var(--a-line);
+    border-inline-start: 4px solid var(--a-blue);
+    background: var(--a-white);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 28px 0;
+}
+
+.a-related-label {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--a-muted);
+}
+
+.a-related a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--a-blue-dark);
+    text-decoration: none;
+}
+
+.a-related a:hover {
+    text-decoration: underline;
+}
+
+/* מקורות */
+.a-sources {
+    margin: 32px 0 0;
+}
+
+.a-sources h2 {
+    font-size: 1.1rem;
+    color: var(--a-ink);
+    margin: 0 0 8px;
+}
+
+.a-sources ul {
+    margin: 0;
+    padding-inline-start: 20px;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--a-text);
+}
+
+.a-sources a {
+    color: var(--a-blue-dark);
+    overflow-wrap: anywhere;
+}
+
+.a-related a:focus-visible,
+.a-sources a:focus-visible {
+    outline: 3px solid var(--a-blue);
+    outline-offset: 2px;
+}

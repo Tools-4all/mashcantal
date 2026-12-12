@@ -48,8 +48,23 @@
   <!-- AUTO:ARTICLES -->
   <url>
     <loc>https://finantza.co.il/articles.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/loans-and-mortgage.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/how-to-build-a-family-budget.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/how-to-save-for-an-apartment.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
   </url>
   <!-- /AUTO:ARTICLES -->
 </urlset>

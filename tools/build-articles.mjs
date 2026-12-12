@@ -181,6 +181,11 @@ function buildArticle(file) {
     const cover = meta(html, "name", "finantza:cover");   // תמונה אופציונלית לקובייה
     const icon = meta(html, "name", "finantza:icon");     // אייקון אופציונלי במקום אייקון הנושא
     const draft = meta(html, "name", "finantza:draft").toLowerCase() === "true";
+    // אופציונלי: כותרת לגוגל ולשיתוף ששונה מה-H1, תקציר לכרטיס בעמוד המאמרים,
+    // ו-cta=manual כשהמאמר כולל תיבות הנעה לפעולה משלו (אז לא נוספים כפתורי האמצע והסוף האוטומטיים)
+    const seoTitle = meta(html, "name", "finantza:seo-title") || title;
+    const excerpt = meta(html, "name", "finantza:excerpt");
+    const manualCta = meta(html, "name", "finantza:cta").toLowerCase() === "manual";
     if (!/^[a-z0-9]+(-[a-z0-9]+)*\.html$/.test(file)) {
         throw new Error(`${file}: שם הקובץ חייב להיות באנגלית, באותיות קטנות ומקפים בלבד (למשל emergency-fund.html)`);
     }
@@ -211,7 +216,9 @@ function buildArticle(file) {
 
     // מיקום כפתור האמצע: איפה שכתוב <!-- CTA -->, ואם אין – לפני הסעיף שבאמצע
     const mid = `<!-- AUTO:CTA-MID -->${ctaBlock(slug, "article-mid")}<!-- /AUTO:CTA-MID -->`;
-    if (body.includes("<!-- CTA -->")) {
+    if (manualCta) {
+        body = body.replace(/<!-- CTA -->/g, "");
+    } else if (body.includes("<!-- CTA -->")) {
         body = body.replace("<!-- CTA -->", mid).replace(/<!-- CTA -->/g, "");
     } else {
         const target = toc[Math.floor(toc.length / 2)].id;
@@ -228,17 +235,17 @@ function buildArticle(file) {
     // --- אזורים אוטומטיים ---
     const head = `
     <meta name="robots" content="${draft ? "noindex, nofollow" : "index, follow"}" />
-    <title>${esc(title)} | FINANTZA</title>
+    <title>${esc(seoTitle)} | FINANTZA</title>
     <link rel="canonical" href="${url}" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:site_name" content="FINANTZA" />
-    <meta property="og:title" content="${esc(title)}" />
+    <meta property="og:title" content="${esc(seoTitle)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${SITE}/logo.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="${esc(title)}" />
+    <meta name="twitter:title" content="${esc(seoTitle)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     ${jsonLd({
         "@context": "https://schema.org",
@@ -275,10 +282,10 @@ ${toc.map((t) => `                    <li><a href="#${t.id}">${esc(t.label)}</a>
             </details>
         </nav>
         `, file);
-    html = fill(html, "CTA-END", ctaBlock(slug, "article-end"), file);
+    html = fill(html, "CTA-END", manualCta ? "" : ctaBlock(slug, "article-end"), file);
 
     writeFileSync(path, html);
-    return { file, slug, title, description, published, modified, url, category, keywords, cover, icon, draft };
+    return { file, slug, title, description, excerpt, published, modified, url, category, keywords, cover, icon, draft };
 }
 
 // ---------- עמוד מרכזי ----------
@@ -325,13 +332,13 @@ ${cats.map((c) => `                    <button type="button" class="a-chip" data
         ? `
             <p class="a-status" id="a-status" aria-live="polite"></p>
             <ol class="a-grid" id="a-grid">
-${list.map((a) => `                <li data-cat="${esc(a.category)}" data-text="${esc(norm([a.title, a.description, a.category, a.keywords].join(" ")))}">
+${list.map((a) => `                <li data-cat="${esc(a.category)}" data-text="${esc(norm([a.title, a.excerpt || a.description, a.category, a.keywords].join(" ")))}">
                     <article class="a-card">
                         ${coverHtml(a)}
                         <div class="a-card-body">
                             <time datetime="${a.published}">${heDate(a.published)}</time>
                             <h2><a href="articles/${a.file}">${esc(a.title)}</a></h2>
-                            <p>${esc(a.description)}</p>
+                            <p>${esc(a.excerpt || a.description)}</p>
                             <span class="a-more" aria-hidden="true">לקריאת המאמר <i class="fa-solid fa-angles-left"></i></span>
                         </div>
                     </article>
