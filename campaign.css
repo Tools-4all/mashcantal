@@ -260,7 +260,7 @@ section { padding: 80px 0; }
 .timeline h3 { font-size: 19px; color: var(--ink); margin-bottom: 4px; }
 .timeline p { color: var(--muted); font-size: 16px; }
 
-/* שלבים 3–4: מה שבדיקת ההיתכנות מכסה */
+/* שלבים 3–4: מה ששיחת ההתאמה מכסה */
 .timeline li.covered > div { border: 2px solid var(--blue); background: #f5f8ff; }
 
 .covered-tag {
