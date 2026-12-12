@@ -48,12 +48,22 @@
   <!-- AUTO:ARTICLES -->
   <url>
     <loc>https://finantza.co.il/articles.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/debt-consolidation-mortgage.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://finantza.co.il/articles/loans-and-mortgage.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/what-the-bank-checks-mortgage.html</loc>
+    <lastmod>2026-12-14</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
