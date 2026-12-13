@@ -304,20 +304,6 @@ section { padding: 80px 0; }
 .timeline h3 { font-size: 19px; color: var(--ink); margin-bottom: 4px; }
 .timeline p { color: var(--muted); font-size: 16px; }
 
-/* שלבים 3–4: מה ששיחת ההתאמה מכסה */
-.timeline li.covered > div { border: 2px solid var(--blue); background: #f5f8ff; }
-
-.covered-tag {
-    display: inline-block;
-    background: var(--blue);
-    color: var(--white);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 2px 12px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-}
-
 .steps-cta { text-align: center; margin-top: 20px; }
 
 /* ===== טופס ===== */
