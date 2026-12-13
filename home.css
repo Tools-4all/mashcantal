@@ -261,6 +261,20 @@
     color: #374151;
 }
 
+/* כרטיס עמוד הקמפיין: על כל הרוחב, אייקון, טקסט וחץ בשורה אחת */
+.offering-card-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    text-align: right;
+    gap: 20px;
+    padding: 22px 28px;
+}
+
+.offering-wide-text { flex: 1; display: flex; flex-direction: column; }
+.offering-card-wide .offering-title { margin: 0 0 2px; }
+.offering-wide-arrow { color: #365db4; font-size: 1.2rem; transition: transform 0.2s ease; }
+.offering-card-wide:hover .offering-wide-arrow { transform: translateX(-4px); }
+
 #mortgage-consulting,
 #financial-consulting,
 #synergy,
@@ -292,6 +306,8 @@
         font-size: 0.85rem;
         line-height: 1.7;
     }
+
+    .offering-card-wide { gap: 14px; padding: 16px 16px; }
 }
 
 .about {
