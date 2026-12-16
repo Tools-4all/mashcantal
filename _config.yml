@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll): תיקיות שלא עולות לאתר הציבורי.
+# automation/ – הוראות ויומן למשימות המתוזמנות, לא לציבור.
+exclude:
+  - automation

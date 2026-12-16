@@ -138,6 +138,13 @@ function buildVideos(body, file) {
     });
 }
 
+// cta=match: כפתור קבוע אחד בסוף המאמר, לשיחת התאמה (משמש את המאמרים שמתפרסמים מהמחברת – automation/ARTICLES.md)
+const MATCH_CTA = `
+    <aside class="a-cta" aria-label="שיחת התאמה חינם">
+        <a class="a-cta-btn" href="https://finantza.co.il/landingPage.html">לשיחת התאמה חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+    </aside>
+    `;
+
 function ctaBlock(slug, position) {
     // הכפתור בסוף המאמר מוביל לעמוד המחשבונים (בלי UTM – קישור פנימי באתר)
     if (position === "article-end") {
@@ -185,7 +192,9 @@ function buildArticle(file) {
     // ו-cta=manual כשהמאמר כולל תיבות הנעה לפעולה משלו (אז לא נוספים כפתורי האמצע והסוף האוטומטיים)
     const seoTitle = meta(html, "name", "finantza:seo-title") || title;
     const excerpt = meta(html, "name", "finantza:excerpt");
-    const manualCta = meta(html, "name", "finantza:cta").toLowerCase() === "manual";
+    const ctaMode = meta(html, "name", "finantza:cta").toLowerCase();
+    const matchCta = ctaMode === "match";
+    const manualCta = ctaMode === "manual" || matchCta; // בשני המצבים אין כפתורי אמצע וסוף אוטומטיים
     if (!/^[a-z0-9]+(-[a-z0-9]+)*\.html$/.test(file)) {
         throw new Error(`${file}: שם הקובץ חייב להיות באנגלית, באותיות קטנות ומקפים בלבד (למשל emergency-fund.html)`);
     }
@@ -282,7 +291,7 @@ ${toc.map((t) => `                    <li><a href="#${t.id}">${esc(t.label)}</a>
             </details>
         </nav>
         `, file);
-    html = fill(html, "CTA-END", manualCta ? "" : ctaBlock(slug, "article-end"), file);
+    html = fill(html, "CTA-END", matchCta ? MATCH_CTA : manualCta ? "" : ctaBlock(slug, "article-end"), file);
 
     writeFileSync(path, html);
     return { file, slug, title, description, excerpt, published, modified, url, category, keywords, cover, icon, draft };

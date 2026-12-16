@@ -179,6 +179,13 @@
             min-width: 84px;
         }
 
+        .mk-metrics-base {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: rgba(226, 232, 240, 0.75);
+        }
+
         .mk-metrics-box--orange {
             border-color: rgba(249, 115, 22, 0.6);
             background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.18), rgba(2, 6, 23, 0.92) 62%, rgba(2, 6, 23, 0.96));
@@ -420,7 +427,7 @@
                     <div class="mk-metrics-box mk-metrics-box--blue">
                         <div class="mk-metrics-line">
                             <span class="mk-metrics-label"> המדד כעת</span>
-                            <span class="mk-metrics-value"><span id="cpiNow">—</span></span>
+                            <span class="mk-metrics-value"><span id="cpiNow">—</span><span id="cpiBase" class="mk-metrics-base" dir="rtl"></span></span>
                         </div>
                         <div class="mk-metrics-line">
                             <span class="mk-metrics-label">חודש אחרון</span>
@@ -623,11 +630,12 @@
                     const cpi = indicesJson.cpi;
 
                     setText("cpiNow", cpi.now.toFixed(2));
+                    setText("cpiBase", cpi.base ? "בסיס: " + cpi.base : "");
                     setText("cpiLastMonth", cpi.lastMonth.toFixed(2));
                     setText("cpiLast12", cpi.last12Months.toFixed(2));
                     setText("cpi3yAvg", cpi.avg3Years.toFixed(2));
                     setText("cpi5yAvg", cpi.avg5Years.toFixed(2));
-                    setText("cpiUpdatedAt", formatILDate(indicesJson.updatedAt));
+                    setText("cpiUpdatedAt", formatILDate(cpi.updatedAt || indicesJson.updatedAt));
 
                     createLineChart(
                         "cpiChart",
