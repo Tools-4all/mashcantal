@@ -3,7 +3,7 @@
 
 <head>
   <!-- מדידה: Google Analytics 4 + Meta Pixel + הודעת עוגיות (הכול בקובץ tracking.js) -->
-  <script src="tracking.js?v=20261221"></script>
+  <script src="tracking.js?v=20261222"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>לאן הכסף שלכם הולך כל חודש? | מחשבון פשוט – FINANTZA</title>
@@ -71,7 +71,7 @@
       <li><a href="calculators.html" class="active">מחשבונים</a></li>
       <li><a href="articles.html">מאמרים</a></li>
       <li><a href="contact.html">צור קשר</a></li>
-      <li><a href="landingPage.html" class="nav-cta">לשיחת היכרות</a></li>
+      <li><a href="landingPage.html" class="nav-cta">לשיחת התאמה חינם</a></li>
     </ul>
     <button class="nav-toggle" id="navToggle" aria-label="תפריט">
       <div class="nav-toggle-bar"></div>
@@ -125,7 +125,7 @@
           <li>כמה נשאר בסוף החודש, ולאן הסכום הזה הולך בפועל?</li>
           <li>אם החודשים הבאים ייראו כמו החודשים האחרונים, איפה תהיו בעוד שנה?</li>
         </ol>
-        <p class="mc-closing">אם הפער גדול, או שלא ברור מה עושים איתו, אפשר לדבר. <a href="landingPage.html">לשיחת היכרות</a></p>
+        <p class="mc-closing">אם הפער גדול, או שלא ברור מה עושים איתו, אפשר לדבר. <a href="landingPage.html">לשיחת התאמה חינם</a></p>
       </div>
     </section>
 
@@ -166,7 +166,7 @@
         <!-- 4. השארת פרטים – רשות, אחרי התוצאות -->
         <div class="mc-card mc-lead" id="leadCard" hidden>
           <h3 class="mc-lead-title" id="leadTitle">רוצים שנחזור אליכם?</h3>
-          <p class="mc-lead-note">השאירו פרטים ונחזור אליכם לשיחת "בדיקת דופק כלכלי" של 15 דקות, ללא עלות. אם תשאירו פרטים, נקבל גם סיכום קצר של התוצאה, כדי להגיע לשיחה מוכנים.</p>
+          <p class="mc-lead-note">השאירו פרטים ונחזור אליכם לשיחת התאמה חינם של 15 דקות. אם תשאירו פרטים, נקבל גם סיכום קצר של התוצאה, כדי להגיע לשיחה מוכנים.</p>
 
           <form id="leadForm" novalidate>
             <div class="mc-field">
@@ -186,13 +186,9 @@
             </div>
             <div class="mc-check mc-check-required">
               <input id="leadContactConsent" name="contact_consent" type="checkbox" required aria-required="true" aria-describedby="leadContactConsentErr" />
-              <label for="leadContactConsent">אני מסכים/ה ש-FINANTZA תיצור איתי קשר בנוגע לפנייה, ומאשר/ת את <a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. <span class="mc-req">(חובה)</span></label>
+              <label for="leadContactConsent">בשליחת הפרטים אני מאשר/ת ש-FINANTZA תחזור אליי לתיאום שיחה ולקבלת מסמכים, בהתאם ל<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. <span class="mc-req">(חובה)</span></label>
             </div>
             <p class="mc-error" id="leadContactConsentErr"></p>
-            <div class="mc-check">
-              <input id="leadConsent" name="consent" type="checkbox" />
-              <label for="leadConsent">אני מסכים/ה לקבל גם עדכונים ודיוור <span class="mc-opt">(רשות)</span></label>
-            </div>
             <button type="submit" class="mc-btn mc-btn-primary mc-btn-block" id="leadSubmit">שלחו פרטים</button>
             <p class="mc-error mc-form-error" id="leadFormErr" role="alert"></p>
           </form>
@@ -208,7 +204,7 @@
         <div class="mc-cta-btns">
           <a class="mc-btn mc-btn-light" id="ctaWhatsapp" href="#" target="_blank" rel="noopener">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            לתאם בדיקת דופק כלכלי – 15 דקות, ללא עלות
+            לשיחת התאמה חינם
           </a>
           <a class="mc-btn mc-btn-outline-light" id="ctaPhone" href="#">
             <i class="fa-solid fa-phone" aria-hidden="true"></i>
@@ -254,13 +250,13 @@
     </div>
 
     <div class="footer-bottom">
-      <nav class="footer-legal" aria-label="מידע משפטי"><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a></nav>
+      <nav class="footer-legal" aria-label="מידע משפטי"><a href="privacy.html">מדיניות פרטיות</a> · <a href="accessibility.html">הצהרת נגישות</a> · <a href="#cookie-settings">הגדרות עוגיות</a></nav>
       <span>© <span id="year"></span> FINANTZA · כל הזכויות שמורות.</span>
     </div>
   </footer>
 
   <script src="nav.js"></script>
-  <script src="calculator.js?v=20261206"></script>
+  <script src="calculator.js?v=20261222"></script>
 </body>
 
 </html>

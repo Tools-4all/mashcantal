@@ -8,10 +8,10 @@
  *  4. אירוע ליד: window.finantzaTrackLead("שם העמוד")
  *
  * איך זה עובד עם ההסכמה:
- *  - לפני שהגולש בחר: GA4 פועל בלי עוגיות (Consent Mode – רק ספירה אנונימית), והפיקסל של מטא לא נטען בכלל.
- *  - "הבנתי": GA4 עובר למדידה מלאה, והפיקסל של מטא נטען.
- *  - "לא, תודה": נשאר כמו לפני הבחירה – בלי עוגיות מדידה ופרסום, בלי פיקסל.
- *  - הבחירה נשמרת בדפדפן של הגולש לשנה. לשינוי: window.finantzaCookieSettings()
+ *  - לפני שהגולש בחר: GA4 והפיקסל של מטא לא נטענים בכלל. אין בקשות ל-Google Analytics ול-Meta.
+ *  - "הבנתי": GA4 והפיקסל של מטא נטענים.
+ *  - "לא, תודה": שניהם לא נטענים. אם נטענו כבר בעמוד – הם מכובים, והעוגיות שלהם נמחקות.
+ *  - הבחירה נשמרת בדפדפן של הגולש לשנה. לשינוי: הקישור "הגדרות עוגיות" בפוטר (window.finantzaCookieSettings())
  *
  * כדי להחליף מזהה – משנים רק את שתי השורות הבאות.
  */
@@ -44,25 +44,33 @@
 
     var consent = readConsent();
 
-    // ===== Google Analytics 4 + Consent Mode =====
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-
     var granted = consent === "granted";
-    gtag("consent", "default", {
-        analytics_storage: granted ? "granted" : "denied",
-        ad_storage: granted ? "granted" : "denied",
-        ad_user_data: granted ? "granted" : "denied",
-        ad_personalization: granted ? "granted" : "denied",
-        wait_for_update: 500
-    });
-    gtag("js", new Date());
-    gtag("config", GA4_ID);
 
-    var ga = document.createElement("script");
-    ga.async = true;
-    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
-    document.head.appendChild(ga);
+    // ===== Google Analytics 4 – נטען רק אחרי הסכמה =====
+    // לפני "הבנתי" (או אחרי "לא, תודה") לא מוגדרים gtag ו-dataLayer, ולא נשלחת שום בקשה ל-Google.
+    var gaLoaded = false;
+    function loadGA() {
+        if (gaLoaded) return;
+        gaLoaded = true;
+        window["ga-disable-" + GA4_ID] = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        gtag("consent", "default", {
+            analytics_storage: "granted",
+            ad_storage: "granted",
+            ad_user_data: "granted",
+            ad_personalization: "granted"
+        });
+        gtag("js", new Date());
+        gtag("config", GA4_ID);
+
+        var ga = document.createElement("script");
+        ga.async = true;
+        ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+        document.head.appendChild(ga);
+    }
+
+    if (granted) loadGA();
 
     // ===== Meta Pixel – נטען רק אחרי הסכמה =====
     var pixelLoaded = false;
@@ -79,6 +87,8 @@
             t.src = v; s = b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t, s);
         }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        // בלי אירועים אוטומטיים של מטא (למשל לחיצות על כפתורים ותוכן הכפתורים) – נשלחים רק PageView ו-Lead
+        fbq("set", "autoConfig", false, META_PIXEL_ID);
         fbq("init", META_PIXEL_ID);
         fbq("track", "PageView");
     }
@@ -87,31 +97,58 @@
 
     function grant() {
         saveConsent("granted");
-        gtag("consent", "update", {
-            analytics_storage: "granted",
-            ad_storage: "granted",
-            ad_user_data: "granted",
-            ad_personalization: "granted"
-        });
+        if (gaLoaded) {
+            // GA נטען כבר בעמוד הזה וכובה (הגולש ביטל ואז אישר שוב) – מפעילים אותו מחדש
+            window["ga-disable-" + GA4_ID] = false;
+            gtag("consent", "update", {
+                analytics_storage: "granted",
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                ad_personalization: "granted"
+            });
+        } else {
+            loadGA();
+        }
         loadMetaPixel();
     }
 
     function deny() {
         saveConsent("denied");
-        gtag("consent", "update", {
-            analytics_storage: "denied",
-            ad_storage: "denied",
-            ad_user_data: "denied",
-            ad_personalization: "denied"
-        });
+        // אם GA כבר נטען בעמוד הזה (הגולש שינה את דעתו) – מכבים אותו מיד. בעמוד הבא הוא לא ייטען בכלל.
+        if (gaLoaded) {
+            window["ga-disable-" + GA4_ID] = true;
+            gtag("consent", "update", {
+                analytics_storage: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+            });
+        }
         // אם הפיקסל כבר נטען בעמוד הזה (הגולש שינה את דעתו) – מפסיקים לשלוח אליו
         if (typeof window.fbq === "function") window.fbq("consent", "revoke");
+        deleteTrackingCookies();
+    }
+
+    // ===== מחיקת העוגיות של Google Analytics ושל Meta (כשהגולש מבטל את ההסכמה) =====
+    // _ga, _ga_XXXX, _gid, _gat – של Google Analytics. _fbp, _fbc – של Meta Pixel.
+    function deleteTrackingCookies() {
+        var names = document.cookie.split(";").map(function (c) { return c.split("=")[0].trim(); })
+            .filter(function (n) { return /^(_ga|_ga_.+|_gid|_gat.*|_fbp|_fbc)$/.test(n); });
+        // העוגיות נשמרות על הדומיין הראשי (למשל .finantza.co.il), ולכן מוחקים בכל רמות הדומיין
+        var parts = location.hostname.split(".");
+        var domains = [""];
+        for (var i = 0; i < parts.length - 1; i++) domains.push("; domain=." + parts.slice(i).join("."));
+        names.forEach(function (n) {
+            domains.forEach(function (d) {
+                document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+            });
+        });
     }
 
     // ===== אירוע ליד – נקרא מעמודי התודה ומהטפסים =====
     window.finantzaTrackLead = function (source) {
         try {
-            gtag("event", "generate_lead", { lead_source: source || "" });
+            if (gaLoaded) gtag("event", "generate_lead", { lead_source: source || "" });
             if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: source || "" });
         } catch (e) { /* מעקב לא אמור לשבור את העמוד */ }
     };
@@ -165,6 +202,14 @@
         var first = document.querySelector("#cookie-banner button");
         if (first) first.focus();
     };
+
+    // קישור "הגדרות עוגיות" בפוטר של כל העמודים (href="#cookie-settings") פותח מחדש את הבחירה
+    document.addEventListener("click", function (e) {
+        var link = e.target.closest && e.target.closest('a[href="#cookie-settings"]');
+        if (!link) return;
+        e.preventDefault();
+        window.finantzaCookieSettings();
+    });
 
     if (!consent) {
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showBanner);

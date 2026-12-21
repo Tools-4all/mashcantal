@@ -14,9 +14,9 @@ const WHATSAPP_NUMBER = "972559971294";
 const PHONE_NUMBER = "0559971294";
 
 // ההודעה שתופיע מוכנה בוואטסאפ.
-const WHATSAPP_MESSAGE = 'שלום טל, מילאתי את המחשבון "לאן הכסף הולך" ואשמח לתאם בדיקת דופק כלכלי של 15 דקות.';
+const WHATSAPP_MESSAGE = 'שלום טל, מילאתי את המחשבון "לאן הכסף הולך" ואשמח לתאם שיחת התאמה חינם של 15 דקות.';
 
-// כתובת עמוד מדיניות הפרטיות – מוצגת כקישור ליד תיבת ההסכמה לדיוור.
+// כתובת עמוד מדיניות הפרטיות.
 // אם ריק – הקישור לא יוצג.
 const PRIVACY_POLICY_URL = "privacy.html";
 
@@ -748,7 +748,6 @@ const leadForm = document.getElementById("leadForm");
 const nameInput = document.getElementById("leadName");
 const phoneInput = document.getElementById("leadPhone");
 const emailInput = document.getElementById("leadEmail");
-const consentInput = document.getElementById("leadConsent");
 const contactConsentInput = document.getElementById("leadContactConsent");
 const submitBtn = document.getElementById("leadSubmit");
 
@@ -821,7 +820,6 @@ leadForm.addEventListener("submit", async (e) => {
         phone: normalizePhone(phone),
         email,
         "הסכמה ליצירת קשר ולמדיניות הפרטיות": "כן",
-        "הסכמה לעדכונים ודיוור (רשות)": consentInput.checked ? "כן" : "לא",
         'סה"כ הכנסות': moneyText(r.income),
         'סה"כ הוצאות': moneyText(r.expenses),
         "מתוכן הוצאות קבועות": `${moneyText(r.fixed)} (${Math.round(r.fixedShare)}%)`,
@@ -855,7 +853,9 @@ leadForm.addEventListener("submit", async (e) => {
 
         leadSent = true;
         // לאירועי המעקב לא מצורף שום נתון כספי
-        track("generate_lead");
+        // אירוע ליד (Meta: Lead, GA4: generate_lead) – אותו מנגנון כמו בשאר הטפסים, רק אחרי שליחה מוצלחת ורק למי שאישר עוגיות.
+        // לאירוע לא מצורף שום נתון כספי.
+        if (window.finantzaTrackLead) window.finantzaTrackLead("calculator");
         leadForm.hidden = true;
         const success = document.getElementById("leadSuccess");
         success.hidden = false;

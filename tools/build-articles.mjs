@@ -159,13 +159,13 @@ function ctaBlock(slug, position) {
     const href = `../landingPage.html?utm_source=articles&amp;utm_medium=${position}&amp;utm_campaign=${slug}`;
     const title = position === "article-mid" ? "רוצים לדעת מה נכון בדיוק עבורכם?" : "מוכנים לעשות את הצעד הבא?";
     const sub = position === "article-mid"
-        ? "בשיחת היכרות קצרה וללא עלות נבין יחד את המצב שלכם ונראה איפה אפשר לחסוך."
-        : "קבעו שיחת היכרות ללא עלות, ונבנה יחד משכנתא ותוכנית כלכלית שמתאימות לכם.";
+        ? "בשיחת התאמה קצרה וחינמית נבין יחד את המצב שלכם ונראה איפה אפשר לחסוך."
+        : "קבעו שיחת התאמה חינם, ונבנה יחד משכנתא ותוכנית כלכלית שמתאימות לכם.";
     return `
-    <aside class="a-cta" aria-label="שיחת היכרות">
+    <aside class="a-cta" aria-label="שיחת התאמה חינם">
         <p class="a-cta-title">${title}</p>
         <p>${sub}</p>
-        <a class="a-cta-btn" href="${href}">לשיחת היכרות ללא עלות <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+        <a class="a-cta-btn" href="${href}">לשיחת התאמה חינם <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
     </aside>
     `;
 }
@@ -354,11 +354,11 @@ ${list.map((a) => `                <li data-cat="${esc(a.category)}" data-text="
                 </li>`).join("\n")}
             </ol>
             <div class="a-empty" id="a-noresults" hidden>
-                לא מצאנו מאמר שמתאים לחיפוש. <a href="landingPage.html?utm_source=articles&amp;utm_medium=search-empty">אפשר פשוט לשאול אותי בשיחת היכרות ללא עלות</a>.
+                לא מצאנו מאמר שמתאים לחיפוש. <a href="landingPage.html?utm_source=articles&amp;utm_medium=search-empty">אפשר פשוט לשאול אותי בשיחת התאמה חינם</a>.
             </div>
             `
         : `
-            <div class="a-empty">המאמרים הראשונים בדרך. בינתיים אפשר <a href="landingPage.html">לקבוע שיחת היכרות ללא עלות</a>.</div>
+            <div class="a-empty">המאמרים הראשונים בדרך. בינתיים אפשר <a href="landingPage.html">לקבוע שיחת התאמה חינם</a>.</div>
             `;
     html = fill(html, "LIST", items, "articles.html");
     html = fill(html, "JSONLD", "\n    " + jsonLd({
