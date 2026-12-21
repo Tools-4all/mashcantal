@@ -18,10 +18,10 @@
 (function () {
     var GA4_ID = "G-B3DCERWSRY";
     var META_PIXEL_ID = "1163759366245660";
-    // הפיקסל של מטא כבוי עד שעורך הדין יאשר את מדיניות הפרטיות המעודכנת (ענף privacy-update).
-    // להפעלה: לשנות ל-true, ובאותו פרסום לעדכן את privacy.html.
-    var META_PIXEL_ENABLED = false;
-    var CONSENT_KEY = "finantza_consent";
+    // הפיקסל של מטא פעיל מאז אישור עורך הדין (21.12.2026). גם כשהוא פעיל, הוא נטען רק אחרי "הבנתי".
+    var META_PIXEL_ENABLED = true;
+    // "_v2": עד 21.12.2026 ההודעה אמרה רק "למדידה". מי שבחר לפני כן נשאל שוב, כדי שהפיקסל ייטען רק למי שהסכים גם לפרסום.
+    var CONSENT_KEY = "finantza_consent_v2";
     var CONSENT_DAYS = 365;
 
     // כתובות יחסיות לקובץ הזה, כדי שיעבדו גם מעמודים בתוך תיקיות (למשל articles/)

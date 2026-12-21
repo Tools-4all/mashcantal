@@ -3,7 +3,7 @@
 
 <head>
   <!-- מדידה: Google Analytics 4 + Meta Pixel + הודעת עוגיות (הכול בקובץ tracking.js) -->
-  <script src="tracking.js?v=20261206"></script>
+  <script src="tracking.js?v=20261221"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FINANTZA – ייעוץ משכנתאות וליווי פיננסי | שיחת היכרות ללא עלות</title>
@@ -1011,11 +1011,11 @@
                 body: new FormData(form),
                 headers: { Accept: "application/json" }
             }).catch(() => null);
-            await Promise.race([backup, new Promise((r) => setTimeout(r, 4000))]);
+            const backupResponse = await Promise.race([backup, new Promise((r) => setTimeout(() => r(null), 4000))]);
 
             // אירוע ליד (Meta: Lead, GA4: generate_lead). לדף הנחיתה אין עמוד תודה – הוא עובר לוואטסאפ,
-            // ולכן האירוע נשלח כאן, רגע לפני המעבר.
-            if (window.finantzaTrackLead) window.finantzaTrackLead("landingPage");
+            // ולכן האירוע נשלח כאן, רגע לפני המעבר – ורק אם השליחה למייל הצליחה.
+            if (backupResponse && backupResponse.ok && window.finantzaTrackLead) window.finantzaTrackLead("landingPage");
 
             // 2. פתיחת שיחת וואטסאפ עם הודעה מוכנה
             const name = nameInput.value.trim();
