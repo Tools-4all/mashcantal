@@ -852,7 +852,6 @@ leadForm.addEventListener("submit", async (e) => {
         if (!response.ok) throw new Error("HTTP " + response.status);
 
         leadSent = true;
-        // לאירועי המעקב לא מצורף שום נתון כספי
         // אירוע ליד (Meta: Lead, GA4: generate_lead) – אותו מנגנון כמו בשאר הטפסים, רק אחרי שליחה מוצלחת ורק למי שאישר עוגיות.
         // לאירוע לא מצורף שום נתון כספי.
         if (window.finantzaTrackLead) window.finantzaTrackLead("calculator");
