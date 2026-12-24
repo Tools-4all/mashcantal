@@ -53,8 +53,13 @@
   <!-- AUTO:ARTICLES -->
   <url>
     <loc>https://finantza.co.il/articles.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/equity-for-apartment.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://finantza.co.il/articles/rent-or-buy-mortgage.html</loc>
