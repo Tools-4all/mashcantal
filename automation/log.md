@@ -5,3 +5,4 @@
 2026-12-21 | פורסם: שכירות או משכנתא: מה באמת עדיף, ומתי כדאי לעבור לדירה משלכם? (articles/rent-or-buy-mortgage.html)
 2026-12-24 | פורסם: כמה צריך הון עצמי לדירה, וכמה להשאיר בצד? (articles/equity-for-apartment.html)
 2026-12-31 | פורסם: מחזור משכנתא: מתי כדאי לבדוק, ומה בודקים לפני שמחליטים (articles/when-to-refinance-mortgage.html)
+2027-01-01 | פורסם: כמה זמן לוקח לחסוך לדירה? החשבון בשלושה מספרים (articles/how-long-to-save-for-apartment.html)

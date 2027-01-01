@@ -53,8 +53,13 @@
   <!-- AUTO:ARTICLES -->
   <url>
     <loc>https://finantza.co.il/articles.html</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://finantza.co.il/articles/how-long-to-save-for-apartment.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://finantza.co.il/articles/when-to-refinance-mortgage.html</loc>
